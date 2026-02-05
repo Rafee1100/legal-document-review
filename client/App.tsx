@@ -1,6 +1,5 @@
 import React, { useRef, useState } from 'react';
 import { AddColumnMenu } from './src/components/AddColumnMenu';
-import { ColumnLibrary } from './src/components/ColumnLibrary';
 import { DataGrid } from './src/components/DataGrid';
 import { Brain, ChevronDown, Cpu, Download, FilePlus, LayoutTemplate, Loader2, Play, RefreshCw, Save, Square, Trash2, Zap } from './src/components/Icons';
 import { processDocumentToMarkdown } from './src/services/documentProcessor';
@@ -25,7 +24,7 @@ const App: React.FC = () => {
   const [selectedCell, setSelectedCell] = useState<{ docId: string; colId: string } | null>(null);
   const [previewDocId, setPreviewDocId] = useState<string | null>(null);
   const [isSidebarExpanded, setIsSidebarExpanded] = useState(false);
-  const [selectedModel, setSelectedModel] = useState<string>(MODELS[0].id);
+  const [selectedModel, setSelectedModel] = useState<string>(MODELS[2].id);
   const [isModelMenuOpen, setIsModelMenuOpen] = useState(false);
   const [addColumnAnchor, setAddColumnAnchor] = useState<DOMRect | null>(null);
   const [editingColumnId, setEditingColumnId] = useState<string | null>(null);
@@ -599,16 +598,6 @@ const App: React.FC = () => {
               onOpenLibrary={handleOpenLibrary}
             />
           )}
-
-          <ColumnLibrary
-            isOpen={isLibraryOpen}
-            onClose={() => setIsLibraryOpen(false)}
-            onSelectTemplate={handleSelectTemplate}
-          />
-          <div 
-            className={`transition-all duration-300 ease-in-out border-l border-slate-200 bg-white shadow-xl z-30 relative ${getSidebarWidthClass()}`}
-          >
-          </div>
         </main>
       </div>
     </div>

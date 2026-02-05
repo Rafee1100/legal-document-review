@@ -1,3 +1,6 @@
+### Environment variable
+
+copy `.env.example` to `.env` and add your google api key
 ### Setup Backend (Docling)
 The backend is for document conversion.
 
